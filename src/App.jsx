@@ -8,14 +8,13 @@ import CartModal from './components/CartModal'
 import CheckoutModal from './components/CheckoutModal'
 import Sections from './components/Sections'
 
-const PIXEL_ID = '7525140531349815296'
-const PIXEL_SCRIPT_URL = 'https://dev-adtima-static.zdn.vn/ztr/ztracker.js'
+const PIXEL_ID = '7539604493420363776'
+const PIXEL_SCRIPT_URL = 'https://s.zzcdn.me/ztr/ztracker.js'
 
 // Gọi đúng một lần ở module scope — khớp hướng dẫn README: "gọi init() một lần duy nhất trong
 // vòng đời ứng dụng, tại điểm khởi tạo sớm nhất có thể". Gọi lại với cùng pixelId là vô hại
 // (SDK chỉ cập nhật cờ debug), nên StrictMode double-invoke lúc dev không phải vấn đề.
-// scriptUrl trỏ CDN staging thay vì mặc định s.zzcdn.me (production) để nhận bản ztracker mới
-// nhất chưa lên production.
+// scriptUrl trỏ CDN production (s.zzcdn.me), mặc định của SDK.
 ZaloAdsPixel.init({ pixelId: PIXEL_ID, scriptUrl: PIXEL_SCRIPT_URL })
 
 export default function App() {
