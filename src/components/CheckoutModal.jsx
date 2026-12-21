@@ -8,7 +8,10 @@ export default function CheckoutModal({ cart, onClose, fire }) {
   const [form, setForm] = useState({ name: '', phone: '', address: '', card: '', exp: '', cvv: '' })
 
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0)
-  const contents = cart.map(i => ({ id: i.id, quantity: i.qty }))
+  // contents PHAI la chuoi ma SP phan cach dau phay ('401,402') — buildEcommerce trong usePixel
+  // goi contents.split(','); truyen mang object se nem TypeError khi push dataLayer => tag GTM
+  // Purchase khong fire. Giong InitiateCheckout o App.jsx.
+  const contents = cart.map(i => i.id).join(',')
 
   // setStep unmounts the step vua submit (swap sang step ke) — defer qua setTimeout(0) de
   // listener click cap document cua ztracker kip chay xong truoc khi React detach DOM.
