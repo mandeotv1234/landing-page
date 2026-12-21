@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { ZaloAdsPixel } from '@zalo-ads/pixel-sdk'
 import { usePixel } from './hooks/usePixel'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -8,14 +7,12 @@ import CartModal from './components/CartModal'
 import CheckoutModal from './components/CheckoutModal'
 import Sections from './components/Sections'
 
-const PIXEL_ID = '7539604493420363776'
-const PIXEL_SCRIPT_URL = 'https://s.zzcdn.me/ztr/ztracker.js'
-
-// Gọi đúng một lần ở module scope — khớp hướng dẫn README: "gọi init() một lần duy nhất trong
-// vòng đời ứng dụng, tại điểm khởi tạo sớm nhất có thể". Gọi lại với cùng pixelId là vô hại
-// (SDK chỉ cập nhật cờ debug), nên StrictMode double-invoke lúc dev không phải vấn đề.
-// scriptUrl trỏ CDN production (s.zzcdn.me), mặc định của SDK.
-ZaloAdsPixel.init({ pixelId: PIXEL_ID, scriptUrl: PIXEL_SCRIPT_URL })
+// Không còn ZaloAdsPixel.init() ở đây — ztracker.js được GTM container (GTM-W8KNGSTL) tự tải
+// qua tag "Zalo Pixel — Initialize" (trigger Initialization - All Pages). Chỉ một instance
+// ztracker duy nhất do GTM nạp => GTM + Event Builder + custom-code không tranh _ztrk của nhau.
+// Nếu SDK init lại ở đây, nó nạp ztracker sớm với pixelId cố định và chiếm window._ztrk, làm tag
+// GTM không đăng ký được pixelId của mình (xem landing-page-v2). usePixel() chỉ push dataLayer
+// + gọi window.ztrq. PixelId do GTM container cấu hình.
 
 export default function App() {
   const [cart, setCart] = useState([])
