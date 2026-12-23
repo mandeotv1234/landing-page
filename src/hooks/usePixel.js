@@ -75,22 +75,41 @@ function buildEcommerce(zaloEventName, params) {
 
 export function usePixel() {
   const fire = useCallback((zaloEventName, params = {}) => {
+    const ztrqAvailable = typeof window.ztrq === 'function'
+
     // Trigger 1 — custom code / SDK: đẩy thẳng vào hàng đợi ztracker (do GTM nạp), gửi pixel log
     // độc lập với dataLayer và webElement.
-    if (typeof window.ztrq === 'function') {
+    if (ztrqAvailable) {
       window.ztrq('track', zaloEventName, params)
     }
 
     // Trigger 3 — GTM: push dataLayer để container GTM-W8KNGSTL fire (Meta/TikTok pattern).
     window.dataLayer = window.dataLayer || []
     const reset = Object.fromEntries(PARAM_KEYS.map((key) => [key, null]))
-    window.dataLayer.push({
+    const dataLayerPayload = {
       event: EVENT_MAP[zaloEventName] || zaloEventName,
       zp_event_name: zaloEventName,
       ...reset,
       ...params,
       ecommerce: buildEcommerce(zaloEventName, params),
+    }
+    window.dataLayer.push(dataLayerPayload)
+
+    // DEBUG — log toàn bộ payload mỗi lần pixel fire (xem trên DevTools Console).
+    // zaclid/zsrcid: thứ ztracker đọc từ URL/storage để ad serving biết event đến từ ad click nào.
+    const url = new URL(window.location.href)
+    console.groupCollapsed(`[Pixel] ${zaloEventName} → ${EVENT_MAP[zaloEventName] || zaloEventName}`)
+    console.log('params:', params)
+    console.log('Trigger 1 — ztrq(track):', ztrqAvailable ? { event: zaloEventName, params } : '(window.ztrq CHƯA sẵn sàng — bỏ qua)')
+    console.log('Trigger 3 — dataLayer.push:', dataLayerPayload)
+    console.log('attribution:', {
+      urlZaclid: url.searchParams.get('zaclid'),
+      urlZsrcid: url.searchParams.get('zsrcid'),
+      storedZaclid: (() => { try { return localStorage.getItem('_zaclid') } catch { return null } })(),
+      sessionZaclid: (() => { try { return sessionStorage.getItem('_zaclid') } catch { return null } })(),
+      href: window.location.href,
     })
+    console.groupEnd()
   }, [])
 
   return { fire }
