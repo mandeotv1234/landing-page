@@ -7,7 +7,7 @@ import CartModal from './components/CartModal'
 import CheckoutModal from './components/CheckoutModal'
 import Sections from './components/Sections'
 
-// Không còn ZaloAdsPixel.init() ở đây — ztracker.js được GTM container (GTM-W8KNGSTL) tự tải
+// Không còn ZaloAdsPixel.init() ở đây — ztracker.js được GTM container (GTM-NZJLBMFK) tự tải
 // qua tag "Zalo Pixel — Initialize" (trigger Initialization - All Pages). Chỉ một instance
 // ztracker duy nhất do GTM nạp => GTM + Event Builder + custom-code không tranh _ztrk của nhau.
 // Nếu SDK init lại ở đây, nó nạp ztracker sớm với pixelId cố định và chiếm window._ztrk, làm tag

@@ -3,7 +3,7 @@ import { useCallback } from 'react'
 // landing-page fire mỗi action qua ĐỦ 3 loại trigger để test/so sánh (giống landing-page-v2):
 //   1. Custom code / SDK  — fire() gọi window.ztrq('track', name, params)
 //   2. Event Builder       — ztracker.js tự bắt click trên các buttonId btn-* (webElement)
-//   3. GTM                 — fire() push window.dataLayer, container GTM-W8KNGSTL fire Zalo Pixel
+//   3. GTM                 — fire() push window.dataLayer, container GTM-NZJLBMFK fire Zalo Pixel
 // ztracker.js CHỈ do GTM container nạp (tag "Zalo Pixel — Initialize"); không còn SDK init ở
 // App.jsx để tránh 2 instance tranh window._ztrk (xem App.jsx). window.ztrq do ztracker của GTM
 // cung cấp. Phần dưới lo trigger 1 + 3; trigger 2 là tự động của ztracker.
@@ -83,7 +83,7 @@ export function usePixel() {
       window.ztrq('track', zaloEventName, params)
     }
 
-    // Trigger 3 — GTM: push dataLayer để container GTM-W8KNGSTL fire (Meta/TikTok pattern).
+    // Trigger 3 — GTM: push dataLayer để container GTM-NZJLBMFK fire (Meta/TikTok pattern).
     window.dataLayer = window.dataLayer || []
     const reset = Object.fromEntries(PARAM_KEYS.map((key) => [key, null]))
     const dataLayerPayload = {
